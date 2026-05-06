@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OXIBAR | Renta y venta de equipo de oxígeno 24/7</title>
+  <meta name="description" content="OXIBAR ofrece renta y venta de equipo de oxígeno, concentradores, tanques, CPAP y BIPAP con atención 24/7 y entrega a domicilio." />
+  <meta name="theme-color" content="#0B1220" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="OXIBAR | Equipo de oxígeno 24/7" />
+  <meta property="og:description" content="Renta y venta de concentradores, tanques de oxígeno, CPAP y BIPAP. Atención rápida con asistente IA." />
+  <meta property="og:type" content="website" />
+
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg-2: #0b1728;
+      --card: rgba(255, 255, 255, 0.075);
+      --card-strong: rgba(255, 255, 255, 0.12);
+      --text: #f5f9ff;
+      --muted: #a9b7c9;
+      --soft: #dce7f5;
+      --line: rgba(255, 255, 255, 0.13);
+      --primary: #22c7f2;
+      --primary-2: #4de0c3;
+      --danger: #ff6b6b;
+      --warning: #ffd166;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(34, 199, 242, 0.18), transparent 34%),
+        radial-gradient(circle at 85% 5%, rgba(77, 224, 195, 0.14), transparent 32%),
+        linear-gradient(135deg, #050b14 0%, #07111f 48%, #0b1728 100%);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(circle at center, black 0%, transparent 72%);
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 38px));
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(20px);
+      background: rgba(5, 11, 20, 0.72);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      font-size: 1.45rem;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: #03101a;
+      font-weight: 950;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow: 0 16px 35px rgba(34, 199, 242, 0.25);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease, border 0.18s ease, box-shadow 0.18s ease;
+      font-size: 0.95rem;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #03101a;
+      box-shadow: 0 20px 42px rgba(34, 199, 242, 0.24);
+    }
+
+    .btn-secondary {
+      border-color: var(--line);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .hero {
+      position: relative;
+      padding: 92px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(340px, 0.95fr);
+      gap: 42px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--primary-2);
+      padding: 8px 13px;
+      border: 1px solid rgba(77, 224, 195, 0.22);
+      background: rgba(77, 224, 195, 0.08);
+      border-radius: 999px;
+      font-weight: 850;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      margin-bottom: 24px;
+    }
+
+    .pulse {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--primary-2);
+      box-shadow: 0 0 0 0 rgba(77, 224, 195, 0.7);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(77, 224, 195, 0.65); }
+      70% { box-shadow: 0 0 0 10px rgba(77, 224, 195, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(77, 224, 195, 0); }
+    }
+
+    h1 {
+      font-size: clamp(2.85rem, 8vw, 6.25rem);
+      line-height: 0.94;
+      letter-spacing: -0.075em;
+      max-width: 850px;
+      margin-bottom: 24px;
+    }
+
+    h1 span {
+      color: transparent;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .hero-copy {
+      font-size: clamp(1.05rem, 2vw, 1.28rem);
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--soft);
+    }
+
+    .trust-item {
+      padding: 10px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.045);
+      font-size: 0.88rem;
+    }
+
+    .hero-card {
+      min-height: 520px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.045)),
+        radial-gradient(circle at 30% 25%, rgba(34, 199, 242, 0.28), transparent 34%),
+        radial-gradient(circle at 82% 18%, rgba(77, 224, 195, 0.20), transparent 30%),
+        rgba(255, 255, 255, 0.04);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      padding: 26px;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 30%, transparent 0 18%, rgba(255,255,255,0.05) 18.2% 18.7%, transparent 19%),
+        linear-gradient(140deg, transparent 0 18%, rgba(255,255,255,0.08) 18% 18.3%, transparent 18.6% 100%);
+      opacity: 0.75;
+    }
+
+    .oxygen-visual {
+      position: absolute;
+      inset: 32px 32px 108px;
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background:
+        linear-gradient(135deg, rgba(6, 18, 32, 0.86), rgba(10, 28, 48, 0.72)),
+        radial-gradient(circle at center, rgba(34, 199, 242, 0.22), transparent 58%);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .oxygen-visual svg {
+      width: min(78%, 360px);
+      filter: drop-shadow(0 28px 42px rgba(34, 199, 242, 0.22));
+    }
+
+    .status-card {
+      position: absolute;
+      left: 26px;
+      right: 26px;
+      bottom: 24px;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(5, 11, 20, 0.82);
+      backdrop-filter: blur(18px);
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .status-card strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .status-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    .status-badge {
+      color: #03101a;
+      background: linear-gradient(135deg, var(--warning), #fff4b0);
+      border-radius: 999px;
+      padding: 10px 13px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    section {
+      padding: 64px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1;
+      letter-spacing: -0.055em;
+      max-width: 760px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 430px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .equipment-card {
+      min-height: 260px;
+      padding: 22px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.04));
+      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.16);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, border 0.2s ease;
+    }
+
+    .equipment-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(34, 199, 242, 0.36);
+    }
+
+    .equipment-card::after {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      right: -42px;
+      bottom: -44px;
+      background: radial-gradient(circle, rgba(34, 199, 242, 0.22), transparent 68%);
+    }
+
+    .icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: rgba(34, 199, 242, 0.12);
+      border: 1px solid rgba(34, 199, 242, 0.22);
+      margin-bottom: 22px;
+      color: var(--primary);
+      font-size: 1.5rem;
+    }
+
+    .equipment-card h3 {
+      font-size: 1.2rem;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+
+    .equipment-card p {
+      color: var(--muted);
+      line-height: 1.58;
+      font-size: 0.95rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 20px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.055);
+      border-radius: var(--radius-xl);
+      padding: 26px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+    }
+
+    .steps {
+      display: grid;
+      gap: 14px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .step-number {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #03101a;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      font-weight: 900;
+    }
+
+    .step strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .step p {
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 0.94rem;
+    }
+
+    .assistant-panel {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .assistant-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 82% 15%, rgba(34,199,242,0.22), transparent 35%);
+      pointer-events: none;
+    }
+
+    .assistant-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .assistant-content h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1;
+      letter-spacing: -0.055em;
+      margin-bottom: 16px;
+    }
+
+    .assistant-content p {
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 24px;
+    }
+
+    .check-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      color: var(--soft);
+      margin-bottom: 24px;
+    }
+
+    .check-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .check-list li::before {
+      content: "✓";
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      flex: 0 0 22px;
+      display: grid;
+      place-items: center;
+      color: #03101a;
+      background: var(--primary-2);
+      font-weight: 900;
+      font-size: 0.76rem;
+      margin-top: 1px;
+    }
+
+    .alert {
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 209, 102, 0.32);
+      background: rgba(255, 209, 102, 0.08);
+      padding: 22px;
+      color: #fff4d4;
+      line-height: 1.65;
+    }
+
+    .alert strong {
+      color: var(--warning);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .contact-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      padding: 24px;
+      background: rgba(255, 255, 255, 0.055);
+      min-height: 170px;
+    }
+
+    .contact-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 850;
+    }
+
+    .contact-card strong {
+      display: block;
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      letter-spacing: -0.045em;
+      margin-bottom: 14px;
+    }
+
+    footer {
+      padding: 34px 0 42px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .small {
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    .chat-trigger {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 30;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(5, 11, 20, 0.86);
+      backdrop-filter: blur(18px);
+      color: var(--text);
+      padding: 12px 16px 12px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+      cursor: pointer;
+      font-weight: 850;
+    }
+
+    .chat-trigger .bubble {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #03101a;
+      font-size: 1.15rem;
+    }
+
+    #VG_OVERLAY_CONTAINER {
+      width: 0;
+      height: 0;
+    }
+
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .hero-grid,
+      .process-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-card { min-height: 460px; }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .section-head { align-items: start; flex-direction: column; }
+    }
+
+    @media (max-width: 620px) {
+      .container { width: min(100% - 26px, var(--max)); }
+      .nav { height: 68px; }
+      .brand { font-size: 1.2rem; }
+      .brand-mark { width: 38px; height: 38px; }
+      .nav-actions .btn-secondary { display: none; }
+      .hero { padding-top: 62px; }
+      .hero-card { min-height: 410px; padding: 18px; }
+      .oxygen-visual { inset: 18px 18px 100px; }
+      .status-card { left: 18px; right: 18px; bottom: 18px; grid-template-columns: 1fr; }
+      .status-badge { width: max-content; }
+      .cards { grid-template-columns: 1fr; }
+      .btn { width: 100%; }
+      .hero-actions { width: 100%; }
+      .chat-trigger { right: 14px; bottom: 14px; font-size: 0.86rem; }
+      .chat-trigger .bubble { width: 38px; height: 38px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-glow"></div>
+
+  <header>
+    <div class="container nav">
+      <a href="#inicio" class="brand" aria-label="OXIBAR inicio">
+        <span class="brand-mark">O₂</span>
+        <span>OXIBAR</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#equipos">Equipos</a>
+        <a href="#proceso">Cómo funciona</a>
+        <a href="#asistente">Asistente IA</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-secondary" href="tel:+525569175525">Llamar</a>
+        <a class="btn btn-primary" href="#asistente">Cotizar ahora</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span class="pulse"></span> Atención 24/7</div>
+          <h1>Renta y venta de equipo de <span>oxígeno.</span></h1>
+          <p class="hero-copy">
+            OXIBAR ayuda a familias y pacientes a conseguir equipo de oxígeno de forma rápida, clara y segura. Atención para concentradores, tanques, CPAP, BIPAP y equipos portátiles.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#asistente">Hablar con asistente IA</a>
+            <a class="btn btn-secondary" href="tel:+525569175525">Llamar al 55 6917 5525</a>
+          </div>
+          <div class="trust-row">
+            <span class="trust-item">Entrega a domicilio</span>
+            <span class="trust-item">Soporte rápido</span>
+            <span class="trust-item">Cotización por asistente</span>
+          </div>
+        </div>
+
+        <div class="hero-card" aria-label="Equipo de oxígeno OXIBAR">
+          <div class="oxygen-visual">
+            <svg viewBox="0 0 420 420" role="img" aria-label="Ilustración de concentrador de oxígeno">
+              <defs>
+                <linearGradient id="g1" x1="0" x2="1">
+                  <stop offset="0%" stop-color="#22c7f2" />
+                  <stop offset="100%" stop-color="#4de0c3" />
+                </linearGradient>
+              </defs>
+              <rect x="105" y="70" width="210" height="278" rx="38" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.24)" stroke-width="3" />
+              <rect x="135" y="104" width="150" height="62" rx="18" fill="rgba(3,16,26,0.72)" stroke="rgba(34,199,242,0.3)" />
+              <circle cx="164" cy="135" r="12" fill="url(#g1)" />
+              <rect x="188" y="126" width="70" height="8" rx="4" fill="rgba(255,255,255,0.58)" />
+              <rect x="145" y="198" width="130" height="22" rx="11" fill="rgba(255,255,255,0.13)" />
+              <rect x="145" y="238" width="130" height="22" rx="11" fill="rgba(255,255,255,0.13)" />
+              <path d="M302 126 C360 124, 360 210, 322 222 C294 231, 288 268, 326 278" fill="none" stroke="url(#g1)" stroke-width="11" stroke-linecap="round" />
+              <circle cx="326" cy="278" r="18" fill="rgba(77,224,195,0.18)" stroke="#4de0c3" stroke-width="5" />
+              <circle cx="155" cy="350" r="18" fill="rgba(255,255,255,0.14)" />
+              <circle cx="265" cy="350" r="18" fill="rgba(255,255,255,0.14)" />
+              <text x="210" y="306" fill="#f5f9ff" font-size="42" font-weight="800" text-anchor="middle">O₂</text>
+            </svg>
+          </div>
+
+          <div class="status-card">
+            <div>
+              <strong>Asistencia para elegir equipo</strong>
+              <p>El asistente puede tomar datos, ubicación, equipo requerido y tiempo de renta para que el equipo confirme disponibilidad.</p>
+            </div>
+            <span class="status-badge">24/7</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="equipos">
+      <div class="container">
+        <div class="section-head">
+          <h2>Equipos para renta y atención inmediata.</h2>
+          <p>Soluciones para uso domiciliario y necesidades de apoyo respiratorio, con atención enfocada en rapidez y claridad.</p>
+        </div>
+
+        <div class="cards">
+          <article class="equipment-card">
+            <div class="icon">⚙️</div>
+            <h3>Concentradores de oxígeno</h3>
+            <p>Equipos para uso continuo en casa, ideales cuando se requiere flujo estable de oxígeno.</p>
+          </article>
+
+          <article class="equipment-card">
+            <div class="icon">🧯</div>
+            <h3>Tanques de oxígeno</h3>
+            <p>Renta de cilindros para necesidades temporales, respaldo o indicaciones específicas del médico.</p>
+          </article>
+
+          <article class="equipment-card">
+            <div class="icon">😷</div>
+            <h3>CPAP / BIPAP</h3>
+            <p>Equipos de soporte respiratorio para pacientes que los requieren bajo indicación médica.</p>
+          </article>
+
+          <article class="equipment-card">
+            <div class="icon">🧳</div>
+            <h3>Equipo portátil</h3>
+            <p>Opciones portátiles para movilidad, traslados o apoyo fuera del domicilio.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="proceso">
+      <div class="container process-grid">
+        <div class="panel">
+          <div class="section-head" style="margin-bottom: 20px;">
+            <h2>Cómo funciona</h2>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <span class="step-number">1</span>
+              <div><strong>Cuéntanos qué necesitas</strong><p>Indica el equipo, paciente, ubicación, tiempo de renta y urgencia.</p></div>
+            </div>
+            <div class="step">
+              <span class="step-number">2</span>
+              <div><strong>Revisamos disponibilidad</strong><p>El equipo valida disponibilidad, condiciones y detalles del servicio.</p></div>
+            </div>
+            <div class="step">
+              <span class="step-number">3</span>
+              <div><strong>Coordinamos entrega</strong><p>Se confirma domicilio, horario y datos de contacto para la entrega.</p></div>
+            </div>
+            <div class="step">
+              <span class="step-number">4</span>
+              <div><strong>Soporte durante la renta</strong><p>Atención para dudas de uso, continuidad o cambios en el servicio.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel assistant-panel" id="asistente">
+          <div class="assistant-content">
+            <div class="eyebrow"><span class="pulse"></span> Asistente IA</div>
+            <h2>Cotiza y solicita disponibilidad en minutos.</h2>
+            <p>
+              El asistente de OXIBAR puede recopilar la información necesaria para que el equipo confirme disponibilidad y coordine la renta o venta del equipo.
+            </p>
+            <ul class="check-list">
+              <li>Equipo requerido y tiempo de renta.</li>
+              <li>Edad del paciente y necesidades conocidas.</li>
+              <li>Ubicación y horario preferido de entrega.</li>
+              <li>Teléfono de contacto para seguimiento.</li>
+            </ul>
+            <button class="btn btn-primary" onclick="openAssistant()">Abrir asistente IA</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="alert">
+          <strong>Importante</strong>
+          OXIBAR no sustituye atención médica ni servicios de emergencia. Si el paciente presenta dificultad respiratoria severa, dolor en el pecho, labios morados, confusión, desmayo o pérdida de conciencia, llama a emergencias inmediatamente.
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="container">
+        <div class="section-head">
+          <h2>Atención rápida para tu solicitud.</h2>
+          <p>Usa el asistente para cotizar o llama directamente si necesitas atención inmediata.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <span>Teléfono</span>
+            <strong>55 6917 5525</strong>
+            <a class="btn btn-secondary" href="tel:+525569175525">Llamar ahora</a>
+          </div>
+          <div class="contact-card">
+            <span>Asistente</span>
+            <strong>Disponible 24/7</strong>
+            <button class="btn btn-primary" onclick="openAssistant()">Hablar con asistente</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div class="brand">
+        <span class="brand-mark">O₂</span>
+        <span>OXIBAR</span>
+      </div>
+      <p class="small">Renta y venta de equipo de oxígeno. Atención 24/7. La información del sitio es orientativa y no sustituye indicación médica.</p>
+    </div>
+  </footer>
+
+  <button class="chat-trigger" onclick="openAssistant()" aria-label="Abrir asistente IA de OXIBAR">
+    <span class="bubble">💬</span>
+    <span>Asistente OXIBAR</span>
+  </button>
+
+  <!-- OXIBAR AI Assistant - Convocore -->
+  <div id="VG_OVERLAY_CONTAINER"></div>
+
+  <script defer>
+    function openAssistant() {
+      const possibleButtons = document.querySelectorAll('[class*="vg"], [id*="vg"], button, iframe');
+      const container = document.getElementById('VG_OVERLAY_CONTAINER');
+
+      if (container) {
+        container.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      // Convocore usually injects its own launcher. This attempts to trigger it if available.
+      setTimeout(function () {
+        const launcher = Array.from(document.querySelectorAll('button, div, span')).find(function (el) {
+          const text = (el.innerText || '').toLowerCase();
+          const label = (el.getAttribute('aria-label') || '').toLowerCase();
+          return text.includes('chat') || text.includes('assistant') || text.includes('asistente') || label.includes('chat') || label.includes('assistant');
+        });
+        if (launcher && launcher !== document.querySelector('.chat-trigger')) {
+          launcher.click();
+        }
+      }, 700);
+    }
+
+    (function() {
+      window.VG_CONFIG = {
+        ID: "dpEODa1uHBqxwnFzDVj2",
+        region: "na",
+        render: "popup",
+        stylesheets: [
+          "https://cdn.convocore.ai/vg_live_build/styles.css"
+        ],
+        autostart: false
+      };
+
+      var VG_SCRIPT = document.createElement("script");
+      VG_SCRIPT.src = "https://cdn.convocore.ai/vg_live_build/vg_bundle.js";
+      VG_SCRIPT.defer = true;
+      document.body.appendChild(VG_SCRIPT);
+    })();
+  </script>
+</body>
+</html>
